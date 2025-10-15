@@ -8,7 +8,7 @@ const { checkProviderClaimStatus } = require("../utils/sqlDb");
 const router = express.Router();
 
 router.get("/", (req, res) => {
-  res.json({ status: "ok", message: "✅ provider-claim-status endpoint is live" });
+  res.json({ status: "ok", message: "✅ provider-claim-status endpoint is live FOR NEW SQL dto connection " });
 });
 
 router.post("/", async (req, res) => {

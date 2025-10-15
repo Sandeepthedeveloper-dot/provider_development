@@ -4,17 +4,19 @@ FROM node:20-alpine
 # Set working directory
 WORKDIR /usr/src/app
 
-# Copy package.json and package-lock.json first (for better layer caching)
+# Copy package.json first (for layer caching)
 COPY package*.json ./
 
 # Install dependencies
 RUN npm install --production
 
-# Copy the rest of the application files
-COPY . .
+# ✅ Copy only the files you need — no "COPY . ." anymore
+COPY server.js ./server.js
+COPY routes ./routes
+COPY utils ./utils
 
-# Expose the port your server will run on (adjust if needed)
-EXPOSE 3000
+# Expose the port your server will run on
+EXPOSE 9000
 
 # Start the server
 CMD ["npm", "start"]
